@@ -1,0 +1,222 @@
+/* ---------- 1. Blurred wallpaper ---------- */
+html, html[dark], body {
+  background: #000 !important;
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: -40px;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    var(--mn-wallpaper) center / cover no-repeat;
+  filter: blur(6px);              /* was 14px, lower = sharper */
+  pointer-events: none;
+}
+
+/* ---------- 2. Remove YouTube's solid backgrounds ---------- */
+html, html[dark], html:not([dark]), ytd-app {
+  --yt-spec-base-background: transparent !important;
+  --yt-spec-general-background-a: transparent !important;
+  --yt-spec-general-background-b: transparent !important;
+  --yt-spec-general-background-c: transparent !important;
+  --yt-spec-brand-background-solid: transparent !important;
+  --yt-spec-raised-background: transparent !important;
+}
+
+ytd-app, #content, #page-manager, ytd-page-manager, ytd-browse,
+ytd-watch-flexy, ytd-two-column-browse-results-renderer,
+ytd-rich-grid-renderer, #frameless-container,
+ytd-guide-section-renderer, ytd-guide-entry-renderer,
+ytd-guide-collapsible-section-entry-renderer,
+ytd-mini-guide-entry-renderer, #guide-inner-content, #guide-content,
+tp-yt-app-drawer#guide #contentContainer,
+tp-yt-app-drawer#guide #guide-wrapper {
+  background: transparent !important;
+}
+
+/* ---------- 3. Glass panels ---------- */
+ytd-mini-guide-renderer,
+ytd-guide-renderer,
+tp-yt-app-drawer#guide,
+ytd-feed-filter-chip-bar-renderer #chips-wrapper,
+ytd-watch-metadata,
+ytd-comments#comments,
+#secondary #related {
+  background: rgba(20, 20, 20, 0.35) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+}
+
+ytd-mini-guide-renderer,
+ytd-guide-renderer {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+ytd-watch-metadata, ytd-comments#comments {
+  border-radius: 16px;
+  padding: 12px;
+}
+
+/* Masthead: glass goes on #background (a sibling of the search box),
+   NOT on ytd-masthead itself, so the search box can blur too */
+ytd-masthead {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+ytd-masthead #background {
+  background: rgba(20, 20, 20, 0.35) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 4. Search bar ---------- */
+.ytSearchboxComponentInputBox,
+ytd-searchbox #container {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+yt-searchbox input,
+ytd-searchbox input {
+  background: transparent !important;
+}
+
+.ytSearchboxComponentSearchButton,
+#search-icon-legacy {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+.ytSearchboxComponentSuggestionsContainer {
+  background: rgba(20, 20, 20, 0.55) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+/* ---------- 5. Glass video cards (ONE border now) ---------- */
+yt-lockup-view-model,
+ytd-video-renderer,
+ytd-compact-video-renderer {
+  background: rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 8px;
+  transition: background 0.2s;
+}
+
+/* never double up if one card sits inside another */
+yt-lockup-view-model yt-lockup-view-model {
+  border: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  padding: 0;
+}
+
+yt-lockup-view-model:hover,
+ytd-video-renderer:hover,
+ytd-compact-video-renderer:hover {
+  background: rgba(255, 255, 255, 0.13) !important;
+}
+
+/* ---------- 6. Hide Shorts ---------- */
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer,
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]) {
+  display: none !important;
+}
+
+/* ---------- 7. Greeting hero ---------- */
+#mn-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 38vh;
+  padding: 90px 32px 24px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+.mn-date {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 14px;
+}
+
+.mn-hi, .mn-name {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.mn-name {
+  background: linear-gradient(90deg, #ff7a8a, #ff5c7c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  width: fit-content;
+}
+
+.mn-rec {
+  margin-top: 70px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---------- 8. Animations ---------- */
+@keyframes mn-fade-up    { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mn-slide-down { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+@keyframes mn-slide-right{ from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+
+/* top bar drops in */
+ytd-masthead #container {
+  animation: mn-slide-down 0.6s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+/* sidebar slides in */
+ytd-mini-guide-renderer #items,
+#guide-inner-content {
+  animation: mn-slide-right 0.6s cubic-bezier(.2, .8, .2, 1) 0.1s backwards;
+}
+
+/* greeting: each line rises in one after another */
+.mn-date { animation: mn-fade-up 0.7s cubic-bezier(.2, .8, .2, 1) 0.15s backwards; }
+.mn-hi   { animation: mn-fade-up 0.7s cubic-bezier(.2, .8, .2, 1) 0.25s backwards; }
+.mn-name { animation: mn-fade-up 0.7s cubic-bezier(.2, .8, .2, 1) 0.35s backwards; }
+.mn-rec  { animation: mn-fade-up 0.7s cubic-bezier(.2, .8, .2, 1) 0.50s backwards; }
+
+ytd-feed-filter-chip-bar-renderer {
+  animation: mn-fade-up 0.7s cubic-bezier(.2, .8, .2, 1) 0.55s backwards;
+}
+
+/* video cards cascade in, first 12 staggered */
+ytd-rich-item-renderer {
+  animation: mn-fade-up 0.6s cubic-bezier(.2, .8, .2, 1) 0.6s backwards;
+}
+ytd-rich-item-renderer:nth-child(2)  { animation-delay: 0.66s; }
+ytd-rich-item-renderer:nth-child(3)  { animation-delay: 0.72s; }
+ytd-rich-item-renderer:nth-child(4)  { animation-delay: 0.78s; }
+ytd-rich-item-renderer:nth-child(5)  { animation-delay: 0.84s; }
+ytd-rich-item-renderer:nth-child(6)  { animation-delay: 0.90s; }
+ytd-rich-item-renderer:nth-child(7)  { animation-delay: 0.96s; }
+ytd-rich-item-renderer:nth-child(8)  { animation-delay: 1.02s; }
+ytd-rich-item-renderer:nth-child(n+9) { animation-delay: 1.08s; }
+
+/* respect people who turn animations off in their OS */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

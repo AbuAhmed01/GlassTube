@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Customizer",
+  "version": "0.2",
+  "permissions": ["storage"],
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "css": ["style.css"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["peaks.jpg"],
+    "matches": ["https://www.youtube.com/*"]
+  }]
+}
