@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GlassTube</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="header">
+      <h1>GlassTube</h1>
+      <span class="subtitle">YouTube Greeting</span>
+    </header>
+
+    <section class="preview">
+      <div id="preview-hi" class="preview-hi">Good evening</div>
+      <div id="preview-name" class="preview-name"></div>
+    </section>
+
+    <section class="row-block">
+      <div class="label-row">
+        <span class="label">Detected from YouTube</span>
+        <button id="refresh-btn" type="button" class="link-btn">Refresh</button>
+      </div>
+      <div id="detected-name" class="detected-value">Not detected yet</div>
+    </section>
+
+    <label class="toggle">
+      <input id="first-name-only" type="checkbox">
+      <span>Use first name only</span>
+    </label>
+
+    <label class="toggle">
+      <input id="show-video-popup" type="checkbox">
+      <span>Show video link popup</span>
+    </label>
+
+    <form id="custom-form" class="row-block">
+      <label for="custom-name" class="label">Custom name (optional)</label>
+      <input
+        id="custom-name"
+        type="text"
+        maxlength="60"
+        placeholder="Leave blank to use YouTube name"
+        autocomplete="off"
+      >
+      <div class="actions">
+        <button type="submit" class="btn primary">Save</button>
+        <button id="reset-btn" type="button" class="btn secondary">Use YouTube</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" aria-live="polite"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

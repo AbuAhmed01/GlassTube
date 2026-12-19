@@ -1,14 +1,27 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Customizer",
-  "version": "0.2",
+  "name": "GlassTube",
+  "version": "0.4",
+  "description": "A frosted glass theme for YouTube with an automatic personalized greeting and quick video link popup.",
   "permissions": ["storage"],
-  "content_scripts": [{
-    "matches": ["https://www.youtube.com/*"],
-    "css": ["style.css"],
-    "js": ["content.js"],
-    "run_at": "document_start"
-  }],
+  "action": {
+    "default_title": "GlassTube",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["style.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["account-name.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
   "web_accessible_resources": [{
     "resources": ["peaks.jpg"],
     "matches": ["https://www.youtube.com/*"]
